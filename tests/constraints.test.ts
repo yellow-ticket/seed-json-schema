@@ -1,0 +1,107 @@
+import { faker } from '@faker-js/faker'
+import type { JSONSchema7 } from 'json-schema'
+import { seedSchema } from '../src/seed-schema.js'
+
+/**
+ * Seeds the given schema multiple times so the constraints
+ * are not satisfied by chance.
+ */
+function seedMany(schema: JSONSchema7): Array<unknown> {
+  return Array.from({ length: 200 }, (_, seed) => {
+    faker.seed(seed)
+    return seedSchema(schema)
+  })
+}
+
+it.each<[string, JSONSchema7, (value: unknown) => void]>([
+  [
+    'preserves falsy boolean items',
+    { type: 'array', items: { type: 'boolean' }, minItems: 4, maxItems: 4 },
+    (value) => {
+      expect(value).toHaveLength(4)
+    },
+  ],
+  [
+    'preserves null items',
+    { type: 'array', items: { type: 'null' }, minItems: 2, maxItems: 2 },
+    (value) => {
+      expect(value).toEqual([null, null])
+    },
+  ],
+  [
+    'respects "maxLength" without "minLength"',
+    { type: 'string', maxLength: 3 },
+    (value) => {
+      expect(value).toMatch(/^.{0,3}$/)
+    },
+  ],
+  [
+    'respects zero "maxLength"',
+    { type: 'string', maxLength: 0 },
+    (value) => {
+      expect(value).toBe('')
+    },
+  ],
+  [
+    'respects "multipleOf" for integers',
+    { type: 'integer', multipleOf: 10, minimum: 1, maximum: 100 },
+    (value) => {
+      expect(value).toBeGreaterThanOrEqual(1)
+      expect(value).toBeLessThanOrEqual(100)
+      expect(Number(value) % 10).toBe(0)
+    },
+  ],
+  [
+    'respects "multipleOf" larger than the default range for integers',
+    { type: 'integer', multipleOf: 500, minimum: 1 },
+    (value) => {
+      expect(value).toBe(500)
+    },
+  ],
+  [
+    'ignores fractional "multipleOf" for integers',
+    { type: 'integer', multipleOf: 0.5 },
+    (value) => {
+      expect(value).toSatisfy(Number.isInteger)
+    },
+  ],
+  [
+    'respects "multipleOf" larger than the default range for numbers',
+    { type: 'number', multipleOf: 500, minimum: 1 },
+    (value) => {
+      expect(value).toBe(500)
+    },
+  ],
+  [
+    'respects narrow exclusive bounds for numbers',
+    { type: 'number', exclusiveMinimum: 0, exclusiveMaximum: 1 },
+    (value) => {
+      expect(value).toBeGreaterThan(0)
+      expect(value).toBeLessThan(1)
+    },
+  ],
+  [
+    'respects mixed bounds for numbers',
+    { type: 'number', exclusiveMinimum: 0, maximum: 0.5 },
+    (value) => {
+      expect(value).toBeGreaterThan(0)
+      expect(value).toBeLessThanOrEqual(0.5)
+    },
+  ],
+  [
+    'respects exclusive bounds with "multipleOf" for numbers',
+    {
+      type: 'number',
+      exclusiveMinimum: 0,
+      exclusiveMaximum: 1,
+      multipleOf: 0.25,
+    },
+    (value) => {
+      expect([0.25, 0.5, 0.75]).toContain(value)
+    },
+  ],
+])('%s', (_, schema, assertValue) => {
+  for (const value of seedMany(schema)) {
+    assertValue(value)
+  }
+})

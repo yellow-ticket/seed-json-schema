@@ -16,7 +16,7 @@ export function seedString(schema: JSONSchema7): string {
     return randexp(schema.pattern)
   }
 
-  const min = schema.minLength ?? 5
+  const min = schema.minLength ?? Math.min(5, schema.maxLength ?? 5)
   const max = schema.maxLength ?? min
 
   switch (schema.format?.toLowerCase()) {

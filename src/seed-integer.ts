@@ -19,10 +19,14 @@ export function seedInteger(schema: JSONSchema7): number {
   const maximum =
     schema.exclusiveMaximum != null
       ? schema.exclusiveMaximum - 1
-      : (schema.maximum ?? minimum + 100)
+      : (schema.maximum ?? minimum + Math.max(100, schema.multipleOf ?? 0))
 
   return faker.number.int({
     min: minimum,
     max: maximum,
+    // Faker throws on fractional "multipleOf" for integers.
+    multipleOf: Number.isInteger(schema.multipleOf)
+      ? schema.multipleOf
+      : undefined,
   })
 }
