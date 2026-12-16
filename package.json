@@ -25,6 +25,7 @@
   ],
   "author": "Artem Zakharchenko <me@kettanaito.com>",
   "license": "MIT",
+  "packageManager": "pnpm@11.27.1",
   "publishConfig": {
     "access": "public"
   },
