@@ -2,10 +2,17 @@ import { JSONSchema7Definition } from 'json-schema'
 import { invariant } from 'outvariant'
 import { faker } from '@faker-js/faker'
 import { seedSchema } from './seed-schema.js'
+import { getExplicitValue } from './utils/get-explicit-value.js'
 
 export function seedArray(schema: JSONSchema7Definition): Array<unknown> {
   if (typeof schema === 'boolean') {
     return []
+  }
+
+  const explicitValue = getExplicitValue(schema)
+
+  if (typeof explicitValue !== 'undefined') {
+    return explicitValue as Array<unknown>
   }
 
   const { items: arraySchema } = schema

@@ -59,9 +59,9 @@ it.each<[string, JSONSchema7, string | RegExp]>([
     'world',
   ],
   [
-    'prefers "default" over "examples"',
+    'prefers "examples" over "default"',
     { type: 'string', default: 'hello', examples: 'world' },
-    'hello',
+    'world',
   ],
   [
     'returns a random string matching a pattern',
