@@ -40,6 +40,9 @@ jobs:
       - name: Build
         run: pnpm build
 
+      - name: Lint package
+        run: pnpm publint --strict
+
       - name: Tests
         run: pnpm test
 

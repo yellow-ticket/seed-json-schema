@@ -39,6 +39,7 @@
   },
   "devDependencies": {
     "@ossjs/release": "^0.11.2",
+    "publint": "^0.3.25",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
