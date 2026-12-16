@@ -1,7 +1,7 @@
 {
   "type": "module",
   "name": "@yellow-ticket/seed-json-schema",
-  "version": "0.1.8",
+  "version": "0.2.0",
   "description": "Seed a JSON Schema with random values.",
   "exports": {
     ".": "./build/index.js",
