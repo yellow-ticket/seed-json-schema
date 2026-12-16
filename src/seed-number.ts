@@ -1,6 +1,7 @@
 import type { JSONSchema7 } from 'json-schema'
 import { faker } from '@faker-js/faker'
 import { getExplicitValue } from './utils/get-explicit-value.js'
+import { getRange } from './utils/get-range.js'
 
 /**
  * @see https://json-schema.org/understanding-json-schema/reference/numeric#number
@@ -12,19 +13,21 @@ export function seedNumber(schema: JSONSchema7): number {
     return explicitValue as number
   }
 
-  const minimum =
-    schema.exclusiveMinimum != null
-      ? schema.exclusiveMinimum + 1
-      : (schema.minimum ?? 0)
-  const maximum =
-    schema.exclusiveMaximum != null
-      ? schema.exclusiveMaximum - 1
-      : (schema.maximum ?? minimum + 100)
+  const { min, max, isMinExclusive, isMaxExclusive } = getRange(schema)
+
+  if (min === max) {
+    return min
+  }
+
+  // Use more fraction digits for narrow ranges so they always fit a value.
+  const fractionDigits = Math.max(2, Math.ceil(-Math.log10(max - min)) + 1)
+  // Half a step excludes the bound itself but keeps the closest number to it.
+  const exclusiveOffset = 10 ** -fractionDigits / 2
 
   return faker.number.float({
-    min: minimum,
-    max: maximum,
-    fractionDigits: schema.multipleOf != null ? undefined : 2,
+    min: isMinExclusive ? min + exclusiveOffset : min,
+    max: isMaxExclusive ? max - exclusiveOffset : max,
+    fractionDigits: schema.multipleOf != null ? undefined : fractionDigits,
     multipleOf: schema.multipleOf,
   })
 }

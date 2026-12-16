@@ -16,12 +16,12 @@ it.each<[string, JSONSchema7, number | RegExp]>([
   [
     'respects "exclusiveMinimum"',
     { type: 'number', exclusiveMinimum: 0, maximum: 2 },
-    1.42,
+    0.84,
   ],
   [
     'respects "exclusiveMaximum"',
     { type: 'number', minimum: 1, exclusiveMaximum: 2 },
-    1,
+    1.41,
   ],
   [
     'respects "multipleOf"',
