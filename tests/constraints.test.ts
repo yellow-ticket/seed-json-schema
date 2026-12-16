@@ -100,6 +100,65 @@ it.each<[string, JSONSchema7, (value: unknown) => void]>([
       expect([0.25, 0.5, 0.75]).toContain(value)
     },
   ],
+  [
+    'respects negative "maximum" without "minimum" for integers',
+    { type: 'integer', maximum: -5 },
+    (value) => {
+      expect(value).toSatisfy(Number.isInteger)
+      expect(value).toBeLessThanOrEqual(-5)
+    },
+  ],
+  [
+    'respects negative "maximum" without "minimum" for numbers',
+    { type: 'number', maximum: -5 },
+    (value) => {
+      expect(value).toBeLessThanOrEqual(-5)
+    },
+  ],
+  [
+    'respects zero "exclusiveMaximum" without "minimum" for integers',
+    { type: 'integer', exclusiveMaximum: 0 },
+    (value) => {
+      expect(value).toBeLessThan(0)
+    },
+  ],
+  [
+    'respects zero "exclusiveMaximum" without "minimum" for numbers',
+    { type: 'number', exclusiveMaximum: 0 },
+    (value) => {
+      expect(value).toBeLessThan(0)
+    },
+  ],
+  [
+    'respects negative "maximum" with a large "multipleOf"',
+    { type: 'integer', maximum: -1, multipleOf: 500 },
+    (value) => {
+      expect(value).toBe(-500)
+    },
+  ],
+  [
+    'respects inclusive bounds narrower than 0.01',
+    { type: 'number', minimum: 0.001, maximum: 0.002 },
+    (value) => {
+      expect(value).toBeGreaterThanOrEqual(0.001)
+      expect(value).toBeLessThanOrEqual(0.002)
+    },
+  ],
+  [
+    'respects exclusive bounds narrower than 0.01',
+    { type: 'number', exclusiveMinimum: 0, exclusiveMaximum: 0.001 },
+    (value) => {
+      expect(value).toBeGreaterThan(0)
+      expect(value).toBeLessThan(0.001)
+    },
+  ],
+  [
+    'respects equal bounds',
+    { type: 'number', minimum: 0.005, maximum: 0.005 },
+    (value) => {
+      expect(value).toBe(0.005)
+    },
+  ],
 ])('%s', (_, schema, assertValue) => {
   for (const value of seedMany(schema)) {
     assertValue(value)
