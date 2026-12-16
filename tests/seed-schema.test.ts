@@ -238,6 +238,16 @@ describe("example", () => {
       "b",
     ],
     [
+      "prefers the example over the default string",
+      { type: "string", default: "a", example: "b" },
+      "b",
+    ],
+    [
+      "prefers the example over the default object",
+      { type: "object", default: { id: 1 }, example: { id: 2 } },
+      { id: 2 },
+    ],
+    [
       "prefers the example over the example of a composed schema",
       { oneOf: [{ type: "string", example: "child" }], example: "parent" },
       "parent",

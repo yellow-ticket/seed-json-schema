@@ -5,8 +5,16 @@ import randexpDefaultExport from 'randexp'
 const { randexp } = randexpDefaultExport
 
 export function seedString(schema: JSONSchema7): string {
+  if (typeof schema.example !== 'undefined') {
+    return schema.example as string
+  }
+
   if (schema.const) {
     return schema.const as string
+  }
+
+  if (schema.default != null) {
+    return schema.default as string
   }
 
   if (schema.examples) {

@@ -24,6 +24,46 @@ it.each<[string, JSONSchema7, string | RegExp]>([
     'world',
   ],
   [
+    'returns the "example" if defined',
+    { type: 'string', example: 'world' },
+    'world',
+  ],
+  [
+    'returns an empty "example"',
+    { type: 'string', example: '' },
+    '',
+  ],
+  [
+    'prefers "example" over "enum"',
+    { type: 'string', enum: ['a', 'b'], example: 'c' },
+    'c',
+  ],
+  [
+    'returns the "default" if defined',
+    { type: 'string', default: 'hello' },
+    'hello',
+  ],
+  [
+    'returns an empty "default"',
+    { type: 'string', default: '' },
+    '',
+  ],
+  [
+    'ignores a null "default"',
+    { type: 'string', default: null },
+    'fully',
+  ],
+  [
+    'prefers "example" over "default"',
+    { type: 'string', default: 'hello', example: 'world' },
+    'world',
+  ],
+  [
+    'prefers "default" over "examples"',
+    { type: 'string', default: 'hello', examples: 'world' },
+    'hello',
+  ],
+  [
     'returns a random string matching a pattern',
     { type: 'string', pattern: '^[a-z]{3}-[0-9]{3}$' },
     /^[a-z]{3}-[0-9]{3}$/,
