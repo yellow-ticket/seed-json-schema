@@ -1,26 +1,15 @@
 import type { JSONSchema7 } from 'json-schema'
 import { faker } from '@faker-js/faker'
 import randexpDefaultExport from 'randexp'
+import { getExplicitValue } from './utils/get-explicit-value.js'
 
 const { randexp } = randexpDefaultExport
 
 export function seedString(schema: JSONSchema7): string {
-  if (schema.const) {
-    return schema.const as string
-  }
+  const explicitValue = getExplicitValue(schema)
 
-  if (schema.examples) {
-    return schema.examples as string
-  }
-
-  // Use a random value from the specified enums list.
-  if (schema.enum) {
-    const enumIndex = faker.number.int({
-      min: 0,
-      max: schema.enum.length - 1,
-    })
-
-    return schema.enum[enumIndex] as string
+  if (typeof explicitValue !== 'undefined') {
+    return explicitValue as string
   }
 
   if (schema.pattern) {

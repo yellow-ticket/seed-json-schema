@@ -1,16 +1,15 @@
 import type { JSONSchema7 } from 'json-schema'
 import { faker } from '@faker-js/faker'
+import { getExplicitValue } from './utils/get-explicit-value.js'
 
 /**
  * @see https://json-schema.org/understanding-json-schema/reference/numeric#number
  */
 export function seedNumber(schema: JSONSchema7): number {
-  if (schema.const) {
-    return schema.const as number
-  }
+  const explicitValue = getExplicitValue(schema)
 
-  if (schema.examples) {
-    return schema.examples as number
+  if (typeof explicitValue !== 'undefined') {
+    return explicitValue as number
   }
 
   const minimum =

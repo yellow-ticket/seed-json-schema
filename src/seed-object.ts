@@ -3,16 +3,13 @@ import { invariant } from 'outvariant'
 import { faker } from '@faker-js/faker'
 import { repeat } from './utils/repeat.js'
 import { seedSchema } from './seed-schema.js'
+import { getExplicitValue } from './utils/get-explicit-value.js'
 
 export function seedObject(schema: JSONSchema7) {
-  // Always use the explicit "default" value.
-  if (schema.default) {
-    return schema.default
-  }
+  const explicitValue = getExplicitValue(schema)
 
-  // Always us an explicit example, if provided.
-  if (schema.examples) {
-    return schema.examples
+  if (typeof explicitValue !== 'undefined') {
+    return explicitValue
   }
 
   const json: Record<string, unknown> = {}

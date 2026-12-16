@@ -7,8 +7,26 @@ import { seedArray } from './seed-array.js'
 import { seedObject } from './seed-object.js'
 import { merge } from './utils/merge.js'
 import { isObject } from './utils/is-object.js'
+import { getExplicitValue } from './utils/get-explicit-value.js'
+
+declare module 'json-schema' {
+  interface JSONSchema7 {
+    /**
+     * An example value of this schema (OpenAPI).
+     * @see https://spec.openapis.org/oas/v3.0.3#schema-object
+     */
+    example?: JSONSchema7Type | undefined
+  }
+}
 
 export function seedSchema(schema: JSONSchema7) {
+  // Explicit values describe the entire schema, including its compositions.
+  const explicitValue = getExplicitValue(schema)
+
+  if (typeof explicitValue !== 'undefined') {
+    return explicitValue
+  }
+
   if (schema.allOf) {
     const { allOf, ...rest } = schema
     return seedSchema(merge([rest, ...allOf]))
@@ -30,26 +48,6 @@ export function seedSchema(schema: JSONSchema7) {
       const { anyOf, ...rest } = schema
       return seedSchema(merge([rest, first]))
     }
-  }
-
-  if (schema.enum != null) {
-    const enumValue = schema.enum[0]
-
-    if (Array.isArray(enumValue)) {
-      return seedArray({
-        type: 'array',
-        ...enumValue,
-      })
-    }
-
-    if (isObject(enumValue)) {
-      return seedSchema({
-        type: 'object',
-        ...enumValue,
-      })
-    }
-
-    return enumValue
   }
 
   switch (schema.type) {

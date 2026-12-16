@@ -70,7 +70,7 @@ it.each<[string, JSONSchema7, unknown[]]>([
         type: 'integer',
       },
     },
-    [100, 72, 94],
+    [100, 72, 94, 0],
   ],
   [
     'returns a random array with the "boolean" item type',
@@ -80,7 +80,7 @@ it.each<[string, JSONSchema7, unknown[]]>([
         type: 'boolean',
       },
     },
-    [true],
+    [false, false, false, true],
   ],
   [
     'returns a random array with the "object" item type',
@@ -114,7 +114,7 @@ it.each<[string, JSONSchema7, unknown[]]>([
       },
     },
     [
-      [72, 94, 12, 30, 100],
+      [72, 94, 0, 12, 30, 100],
       [23, 9],
       [18, 39, 34],
       [40, 94, 54, 85, 42],
