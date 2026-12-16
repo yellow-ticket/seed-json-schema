@@ -1,19 +1,11 @@
+import { JSONSchema7Definition } from 'json-schema'
 import { invariant } from 'outvariant'
 import { faker } from '@faker-js/faker'
 import { seedSchema } from './seed-schema.js'
-import type { JSONSchema } from './types.js'
 
-export function seedArray(schema: JSONSchema | boolean): Array<unknown> {
+export function seedArray(schema: JSONSchema7Definition): Array<unknown> {
   if (typeof schema === 'boolean') {
     return []
-  }
-
-  if (schema.example) {
-
-    if (Array.isArray(schema.example)) {
-      return schema.example
-    }
-    return typeof schema.example === 'string' ? JSON.parse(schema.example) : schema.example
   }
 
   const { items: arraySchema } = schema
@@ -28,10 +20,6 @@ export function seedArray(schema: JSONSchema | boolean): Array<unknown> {
 
   if (typeof arraySchema === 'boolean') {
     return []
-  }
-
-  if (arraySchema.example) {
-    return typeof arraySchema.example === 'string' ? [JSON.parse(arraySchema.example)] : [arraySchema.example]
   }
 
   invariant(
@@ -51,7 +39,7 @@ export function seedArray(schema: JSONSchema | boolean): Array<unknown> {
     .reduce<Array<unknown>>((array) => {
       const value = seedSchema(arraySchema)
 
-      if (value) {
+      if (typeof value !== 'undefined') {
         // Push instead of concating to support
         // nested arrays.
         array.push(value)

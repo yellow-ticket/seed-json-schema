@@ -1,7 +1,7 @@
-import type { JSONSchema } from '../src/types.js'
+import type { JSONSchema7 } from 'json-schema'
 import { seedObject } from '../src/seed-object.js'
 
-it.each<[string, JSONSchema, object]>([
+it.each<[string, JSONSchema7, object]>([
   ['returns an empty object by default', { type: 'object' }, {}],
   [
     'returns the "default" object if specified',
@@ -47,15 +47,51 @@ it.each<[string, JSONSchema, object]>([
       friends: ['fully', 'until'],
     },
   ],
+
+  /* Enums */
   [
-    'returns the "example" object if specified',
-    { type: 'object', example: { foo: 'bar' } },
-    { foo: 'bar' },
+    'respects a single plain enum value',
+    {
+      type: 'object',
+      properties: {
+        status: { type: 'number', enum: [200] },
+      },
+      required: ['status'],
+    },
+    { status: 200 },
   ],
   [
-    'returns the "example" object if the "example" specified as string',
-    { type: 'object', example: '{ "foo": "bar" }' },
-    { foo: 'bar' },
+    'respects a multiple plain enum value',
+    {
+      type: 'object',
+      properties: {
+        status: { type: 'number', enum: [200, 201, 204] },
+      },
+      required: ['status'],
+    },
+    { status: 200 },
+  ],
+  [
+    'respects a schema as an enum value',
+    {
+      type: 'object',
+      properties: {
+        status: { type: 'number', enum: [{ type: 'string' }] },
+      },
+      required: ['status'],
+    },
+    { status: 'fully' },
+  ],
+  [
+    'respects a schema with a nested enum as an enum value',
+    {
+      type: 'object',
+      properties: {
+        status: { type: 'number', enum: [{ type: 'number', enum: [200] }] },
+      },
+      required: ['status'],
+    },
+    { status: 200 },
   ],
 ])('%s', (_, input, output) => {
   expect(seedObject(input)).toEqual(output)

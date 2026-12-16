@@ -1,7 +1,7 @@
+import type { JSONSchema7 } from 'json-schema'
 import { seedArray } from '../src/seed-array.js'
-import type { JSONSchema } from '../src/types.js'
 
-it.each<[string, JSONSchema, unknown[]]>([
+it.each<[string, JSONSchema7, unknown[]]>([
   ['returns an empty array by default', { type: 'array' }, []],
   ['returns an empty array if schema is boolean', true as any, []],
   [
@@ -70,7 +70,7 @@ it.each<[string, JSONSchema, unknown[]]>([
         type: 'integer',
       },
     },
-    [100, 72, 94],
+    [100, 72, 94, 0],
   ],
   [
     'returns a random array with the "boolean" item type',
@@ -80,7 +80,7 @@ it.each<[string, JSONSchema, unknown[]]>([
         type: 'boolean',
       },
     },
-    [true],
+    [false, false, false, true],
   ],
   [
     'returns a random array with the "object" item type',
@@ -114,46 +114,11 @@ it.each<[string, JSONSchema, unknown[]]>([
       },
     },
     [
-      [72, 94, 12, 30, 100],
+      [72, 94, 0, 12, 30, 100],
       [23, 9],
       [18, 39, 34],
       [40, 94, 54, 85, 42],
     ],
-  ],
-  [
-    'returns an array-level example',
-    {
-      type: 'array',
-      items: {
-        type: 'integer',
-        format: 'int64',
-      },
-      example: [1, 2, 3]
-    },
-    [1, 2, 3],
-  ],
-  [
-    'returns an array-level example if "example" is string',
-    {
-      type: 'array',
-      items: {
-        type: 'integer',
-        format: 'int64',
-      },
-      example: '[1, 2, 3]'
-    },
-    [1, 2, 3],
-  ],
-  [
-    'returns an array example if "example" provided in individual array item level',
-    {
-      type: 'array',
-      items: {
-        type: 'integer',
-        example: 1
-      },
-    },
-    [1],
   ],
 ])('%s', (_, input, output) => {
   expect(seedArray(input)).toEqual(output)
