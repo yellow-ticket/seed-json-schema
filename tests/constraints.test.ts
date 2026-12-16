@@ -164,3 +164,57 @@ it.each<[string, JSONSchema7, (value: unknown) => void]>([
     assertValue(value)
   }
 })
+
+// OpenAPI 3.0 describes exclusive bounds as booleans that modify
+// "minimum" and "maximum", which "JSONSchema7" does not allow.
+describe('boolean exclusive bounds', () => {
+  it.each<[string, object, Array<number>]>([
+    [
+      'respects true "exclusiveMinimum" for integers',
+      { type: 'integer', minimum: 10, exclusiveMinimum: true, maximum: 12 },
+      [11, 12],
+    ],
+    [
+      'respects false "exclusiveMinimum" for integers',
+      { type: 'integer', minimum: 10, exclusiveMinimum: false, maximum: 12 },
+      [10, 11, 12],
+    ],
+    [
+      'respects true "exclusiveMaximum" for integers',
+      { type: 'integer', minimum: 10, maximum: 12, exclusiveMaximum: true },
+      [10, 11],
+    ],
+    [
+      'respects false "exclusiveMaximum" for integers',
+      { type: 'integer', minimum: 10, maximum: 12, exclusiveMaximum: false },
+      [10, 11, 12],
+    ],
+    [
+      'respects true exclusive bounds for numbers',
+      {
+        type: 'number',
+        minimum: 10,
+        exclusiveMinimum: true,
+        maximum: 11,
+        exclusiveMaximum: true,
+        multipleOf: 0.25,
+      },
+      [10.25, 10.5, 10.75],
+    ],
+    [
+      'respects false exclusive bounds for numbers',
+      {
+        type: 'number',
+        minimum: 10,
+        exclusiveMinimum: false,
+        maximum: 11,
+        exclusiveMaximum: false,
+        multipleOf: 0.5,
+      },
+      [10, 10.5, 11],
+    ],
+  ])('%s', (_, schema, output) => {
+    const values = new Set(seedMany(schema as JSONSchema7))
+    expect(values).toEqual(new Set(output))
+  })
+})

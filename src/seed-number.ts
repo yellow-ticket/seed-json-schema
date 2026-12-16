@@ -13,7 +13,7 @@ export function seedNumber(schema: JSONSchema7): number {
     return explicitValue as number
   }
 
-  const { min, max } = getRange(schema)
+  const { min, max, isMinExclusive, isMaxExclusive } = getRange(schema)
 
   if (min === max) {
     return min
@@ -25,8 +25,8 @@ export function seedNumber(schema: JSONSchema7): number {
   const exclusiveOffset = 10 ** -fractionDigits / 2
 
   return faker.number.float({
-    min: schema.exclusiveMinimum != null ? min + exclusiveOffset : min,
-    max: schema.exclusiveMaximum != null ? max - exclusiveOffset : max,
+    min: isMinExclusive ? min + exclusiveOffset : min,
+    max: isMaxExclusive ? max - exclusiveOffset : max,
     fractionDigits: schema.multipleOf != null ? undefined : fractionDigits,
     multipleOf: schema.multipleOf,
   })

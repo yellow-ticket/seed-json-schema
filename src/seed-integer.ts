@@ -13,11 +13,11 @@ export function seedInteger(schema: JSONSchema7): number {
     return explicitValue as number
   }
 
-  const { min, max } = getRange(schema)
+  const { min, max, isMinExclusive, isMaxExclusive } = getRange(schema)
 
   return faker.number.int({
-    min: schema.exclusiveMinimum != null ? min + 1 : min,
-    max: schema.exclusiveMaximum != null ? max - 1 : max,
+    min: isMinExclusive ? min + 1 : min,
+    max: isMaxExclusive ? max - 1 : max,
     // Faker throws on fractional "multipleOf" for integers.
     multipleOf: Number.isInteger(schema.multipleOf)
       ? schema.multipleOf
