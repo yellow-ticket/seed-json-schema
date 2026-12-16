@@ -41,7 +41,7 @@ jobs:
         run: pnpm build
 
       - name: Lint package
-        run: pnpm publint --strict
+        run: pnpm lint
 
       - name: Tests
         run: pnpm test
