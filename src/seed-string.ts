@@ -100,7 +100,7 @@ export function seedString(schema: JSONSchema7): string {
     }
 
     case 'hexcolor': {
-      return faker.internet.color()
+      return faker.color.rgb()
     }
 
     case 'mac': {
@@ -108,11 +108,16 @@ export function seedString(schema: JSONSchema7): string {
     }
   }
 
-  return faker.word.sample({
-    length: {
-      min,
-      max,
-    },
-    strategy: 'longest',
-  })
+  try {
+    return faker.word.sample({
+      length: {
+        min,
+        max,
+      },
+      strategy: 'fail',
+    })
+  } catch {
+    // Use random characters if there are no words of the requested length.
+    return faker.string.alpha(min)
+  }
 }
