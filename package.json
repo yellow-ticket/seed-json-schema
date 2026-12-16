@@ -12,8 +12,14 @@
   },
   "keywords": [
     "json-schema",
-    "generate",
-    "values",
+    "openapi",
+    "swagger",
+    "mock",
+    "mock-data",
+    "fake-data",
+    "test-data",
+    "faker",
+    "generator",
     "seed",
     "random"
   ],
@@ -27,17 +33,18 @@
     "./src"
   ],
   "repository": {
-    "url": "https://github.com/yellow-ticket/seed-json-schema"
+    "type": "git",
+    "url": "git+https://github.com/yellow-ticket/seed-json-schema.git"
   },
   "devDependencies": {
-    "@ossjs/release": "^0.10.1",
-    "typescript": "^5.9.3",
-    "vitest": "^4.0.18"
+    "@ossjs/release": "^0.11.2",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@faker-js/faker": "^8.4.1",
+    "@faker-js/faker": "^10.6.0",
     "@types/json-schema": "^7.0.15",
-    "outvariant": "^1.4.2",
-    "randexp": "^0.5.3"
+    "outvariant": "^1.4.3",
+    "randexp": "^0.7.0"
   }
 }

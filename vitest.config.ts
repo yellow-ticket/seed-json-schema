@@ -4,6 +4,6 @@ export default defineConfig({
   test: {
     globals: true,
     root: './tests',
-    setupFiles: ['./vitest.setup.ts'],
+    setupFiles: ['../vitest.setup.ts'],
   },
 })
